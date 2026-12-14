@@ -1,0 +1,42 @@
+# Forecasting Next-Day Air Quality Categories at NSW Monitoring Stations
+
+**TECH3300 Machine Learning Applications – Assessment 3 – Group 3**
+Scenario code: **A3-G03-EN-CL-TAB** (Environmental · Classification · Tabular)
+
+Group members: Om Prasad Poudel (1890414), Sagar Adhikari (1869404), Angel Lyka Cineta (1872776)
+
+## Project goal
+Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monitoring stations, so that agencies and councils can warn sensitive people a day ahead. A random forest baseline will be compared with a deep neural network.
+
+## Status (Week 10 checkpoint)
+- [x] Dataset downloaded (14 stations, 2018–2024)
+- [x] Reusable data-loading and cleaning functions (`src/data_utils.py`) with tests
+- [x] Data cleaning and exploratory data analysis (`01_data_preparation_and_eda.ipynb`)
+- [x] Features and next-day target created
+- [ ] Baseline model (random forest)
+- [ ] Deep neural network
+- [ ] Model comparison and final report
+
+## Dataset
+- **Source:** NSW Government, [NSW Air Quality Data Services](https://www.airquality.nsw.gov.au/air-quality-data-services), retrieved through the NSW Air Quality API
+- **Licence:** Creative Commons Attribution 3.0 Australia
+- **File:** `data/raw/nsw_air_quality_daily_2018_2024.csv` (35,798 rows)
+- **Columns:** station, region, date, daily averages of PM2.5, PM10, NO2, ozone, CO and SO2, and the official daily site air quality category
+
+To download the data again, use the NSW Air Quality data download facility: choose *Site averages → Daily* for the six pollutants and *Site AQC → Daily* for the category, for the same 14 stations and 1 Jan 2018 to 31 Dec 2024.
+
+## Repository structure
+```
+├── data/raw/                          raw CSV (unchanged)
+├── src/data_utils.py                  reusable loading, cleaning, feature and split functions
+├── 01_data_preparation_and_eda.ipynb  cleaning, function tests, charts, features
+├── requirements.txt
+└── README.md
+```
+
+## How to run
+1. Install Python 3.10 or later.
+2. Clone this repository and open the folder in PyCharm (or a terminal).
+3. Install the packages: `pip install -r requirements.txt`
+4. Open `01_data_preparation_and_eda.ipynb` and run all cells from the repository's root folder.
+   It creates `data/processed/model_ready.csv`, which later notebooks use.
