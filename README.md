@@ -6,17 +6,21 @@ Scenario code: **A3-G03-EN-CL-TAB** (Environmental · Classification · Tabular)
 Group members: Om Prasad Poudel (1890414), Sagar Adhikari (1869404), Angel Lyka Cineta (1872776)
 
 ## Project goal
-Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monitoring stations, so that agencies and councils can warn sensitive people a day ahead. A random forest baseline will be compared with a deep neural network.
+Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monitoring stations, so that agencies and councils can warn sensitive people a day ahead. A random forest baseline is compared with a deep neural network and a simple persistence forecast.
 
 ## Status (Week 10 checkpoint)
+**Completed**
 - [x] Dataset downloaded (14 stations, 2018–2024)
-- [x] Reusable data-loading and cleaning functions (`src/data_utils.py`) with tests
-- [x] Data cleaning and exploratory data analysis (`01_data_preparation_and_eda.ipynb`)
-- [x] Features and next-day target created
-- [x] Baseline model (random forest) and persistence benchmark (`02_baseline_random_forest.ipynb`)
-- [x] Deep neural network (`03_deep_neural_network.ipynb`)
-- [x] Final model comparison on 2024 (`04_final_comparison.ipynb`)
+- [x] Reusable data-loading and cleaning functions (`src/data_utils.py`), with tests in notebook 01
+- [x] Data cleaning, exploratory analysis, features and next-day target (`01_data_preparation_and_eda.ipynb`)
+- [x] Persistence benchmark and random forest baseline (`02_baseline_random_forest.ipynb`)
+- [x] Deep neural network, tuned on 2023 (`03_deep_neural_network.ipynb`)
+- [x] Model comparison on the 2024 test year (`04_final_comparison.ipynb`)
+
+**Still to do**
+- [ ] Confirm the cause of Albury's category labels (see Known data issues)
 - [ ] Final report
+- [ ] Individual videos
 
 ## Dataset
 - **Source:** NSW Government, [NSW Air Quality Data Services](https://www.airquality.nsw.gov.au/air-quality-data-services), retrieved through the NSW Air Quality API
