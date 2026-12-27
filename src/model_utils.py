@@ -5,10 +5,12 @@ project so that they are all compared on the same rows and the same metrics.
 TECH3300 Assessment 3 - Group 3 (A3-G03-EN-CL-TAB)
 """
 
+import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestClassifier
-from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
+from sklearn.metrics import (accuracy_score, f1_score, precision_score, recall_score,
+                             roc_auc_score)
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder
 
@@ -51,14 +53,41 @@ def make_random_forest(numeric_features, categorical_features=FEATURES_CAT, seed
     return Pipeline([("encode", encode), ("forest", RandomForestClassifier(**settings))])
 
 
-def evaluate(y_true, y_pred):
-    """Return the project's metrics. Macro F1 is the main one because about
-    89% of days are Good, so accuracy alone looks high for a useless model."""
+def one_vs_rest_auc(y_true, y_prob, classes):
+    """ROC-AUC of each class against the rest, in CLASS_ORDER.
+
+    `y_prob` has one column per entry of `classes` (e.g. model.classes_).
+    A class with no days, or every day, has no defined AUC and gives NaN.
+    """
+    y_true, y_prob, classes = np.asarray(y_true), np.asarray(y_prob), list(classes)
+    aucs = {}
+    for c in CLASS_ORDER:
+        is_c = y_true == c
+        defined = is_c.any() and not is_c.all()
+        aucs[c] = roc_auc_score(is_c, y_prob[:, classes.index(c)]) if defined else np.nan
+    return pd.Series(aucs)
+
+
+def evaluate(y_true, y_pred, y_prob=None, classes=None):
+    """Return the measures named in the project proposal.
+
+    Macro F1 is the main one because about 89% of days are Good, so accuracy
+    alone looks high for a useless model. ROC-AUC needs class probabilities,
+    so it is NaN for forecasts without them, such as persistence.
+    """
     poor = {"labels": [POOR], "average": "macro", "zero_division": 0}
+    recalls = recall_score(y_true, y_pred, labels=CLASS_ORDER, average=None, zero_division=np.nan)
+    if y_prob is None:
+        auc = pd.Series(np.nan, index=CLASS_ORDER)
+    else:
+        auc = one_vs_rest_auc(y_true, y_prob, classes)
     return {
         "macro_F1": f1_score(y_true, y_pred, labels=CLASS_ORDER, average="macro", zero_division=0),
+        "balanced_acc": np.nanmean(recalls),  # mean recall of the classes that occur
         "accuracy": accuracy_score(y_true, y_pred),
         "poor_recall": recall_score(y_true, y_pred, **poor),
         "poor_precision": precision_score(y_true, y_pred, **poor),
+        "macro_AUC": auc.mean(skipna=False),
+        "poor_AUC": auc[POOR],
         "poor_days": int((pd.Series(y_true) == POOR).sum()),
     }
