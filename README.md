@@ -13,7 +13,7 @@ Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monit
 - [x] Reusable data-loading and cleaning functions (`src/data_utils.py`) with tests
 - [x] Data cleaning and exploratory data analysis (`01_data_preparation_and_eda.ipynb`)
 - [x] Features and next-day target created
-- [ ] Baseline model (random forest)
+- [x] Baseline model (random forest) and persistence benchmark (`02_baseline_random_forest.ipynb`)
 - [ ] Deep neural network
 - [ ] Model comparison and final report
 
@@ -25,11 +25,17 @@ Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monit
 
 To download the data again, use the NSW Air Quality data download facility: choose *Site averages → Daily* for the six pollutants and *Site AQC → Daily* for the category, for the same 14 stations and 1 Jan 2018 to 31 Dec 2024.
 
+## Known data issues
+- Tamworth and Wagga Wagga North have no category labels, so the models cover 12 stations.
+- From October 2021, most Albury days are labelled Poor or worse although its PM2.5 and PM10 are low. The cause is unconfirmed, so results are reported with and without Albury.
+
 ## Repository structure
 ```
 ├── data/raw/                          raw CSV (unchanged)
 ├── src/data_utils.py                  reusable loading, cleaning, feature and split functions
+├── src/model_utils.py                 reusable model and evaluation functions
 ├── 01_data_preparation_and_eda.ipynb  cleaning, function tests, charts, features
+├── 02_baseline_random_forest.ipynb    persistence benchmark, random forest, validation results
 ├── requirements.txt
 └── README.md
 ```
@@ -39,4 +45,5 @@ To download the data again, use the NSW Air Quality data download facility: choo
 2. Clone this repository and open the folder in PyCharm (or a terminal).
 3. Install the packages: `pip install -r requirements.txt`
 4. Open `01_data_preparation_and_eda.ipynb` and run all cells from the repository's root folder.
-   It creates `data/processed/model_ready.csv`, which later notebooks use.
+   It creates `data/processed/model_ready.csv`, the model-ready data.
+5. Open `02_baseline_random_forest.ipynb` and run all cells. It prepares the same data directly from the raw CSV.
