@@ -14,7 +14,7 @@ Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monit
 - [x] Data cleaning and exploratory data analysis (`01_data_preparation_and_eda.ipynb`)
 - [x] Features and next-day target created
 - [x] Baseline model (random forest) and persistence benchmark (`02_baseline_random_forest.ipynb`)
-- [ ] Deep neural network
+- [x] Deep neural network (`03_deep_neural_network.ipynb`)
 - [ ] Model comparison and final report
 
 ## Dataset
@@ -34,8 +34,11 @@ To download the data again, use the NSW Air Quality data download facility: choo
 ├── data/raw/                          raw CSV (unchanged)
 ├── src/data_utils.py                  reusable loading, cleaning, feature and split functions
 ├── src/model_utils.py                 reusable model and evaluation functions
+├── src/dnn_utils.py                   reusable neural network preprocessing, model and training
 ├── 01_data_preparation_and_eda.ipynb  cleaning, function tests, charts, features
 ├── 02_baseline_random_forest.ipynb    persistence benchmark, random forest, validation results
+├── 03_deep_neural_network.ipynb       tuning, training and validation of the neural network
+├── docs/                              project proposal
 ├── requirements.txt
 └── README.md
 ```
@@ -47,3 +50,4 @@ To download the data again, use the NSW Air Quality data download facility: choo
 4. Open `01_data_preparation_and_eda.ipynb` and run all cells from the repository's root folder.
    It creates `data/processed/model_ready.csv`, the model-ready data.
 5. Open `02_baseline_random_forest.ipynb` and run all cells. It prepares the same data directly from the raw CSV.
+6. Open `03_deep_neural_network.ipynb` and run all cells (about 2 minutes on 4 CPU cores).
