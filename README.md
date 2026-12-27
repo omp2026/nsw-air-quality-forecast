@@ -5,6 +5,12 @@ Scenario code: **A3-G03-EN-CL-TAB** (Environmental · Classification · Tabular)
 
 Group members: Om Prasad Poudel (1890414), Sagar Adhikari (1869404), Angel Lyka Cineta (1872776)
 
+## Contributors
+| Contributor | Work in this repository |
+|---|---|
+| Om Prasad Poudel ([@omp2026](https://github.com/omp2026)) | Dataset, data functions, data preparation and exploratory analysis (notebook 01) |
+| Claude (Anthropic, AI assistant) | Code and draft findings for the baseline, neural network and model comparison (notebooks 02–04) |
+
 ## Project goal
 Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monitoring stations, so that agencies and councils can warn sensitive people a day ahead. A random forest baseline is compared with a deep neural network and a simple persistence forecast.
 
