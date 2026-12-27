@@ -91,3 +91,55 @@ def evaluate(y_true, y_pred, y_prob=None, classes=None):
         "poor_AUC": auc[POOR],
         "poor_days": int((pd.Series(y_true) == POOR).sum()),
     }
+
+
+def onset_report(df, y_pred):
+    """How well a forecast warns of NEW Poor days (today is not Poor, tomorrow is).
+
+    Persistence can never catch these, so this shows what a model adds.
+    """
+    y_pred = np.asarray(y_pred)
+    not_poor_today = (df["today_class"] != POOR).to_numpy()
+    onset = not_poor_today & (df["target"] == POOR).to_numpy()
+    warned = not_poor_today & (y_pred == POOR)
+    return {"new_poor_days": int(onset.sum()), "caught": int((onset & warned).sum()),
+            "false_warnings": int((warned & ~onset).sum())}
+
+
+def weekly_confusions(df, y_pred, date_col="date"):
+    """One 3x3 confusion matrix (true x predicted) per calendar week."""
+    week = pd.factorize(df[date_col].dt.to_period("W"))[0]
+    true = pd.Categorical(df["target"], categories=CLASS_ORDER).codes
+    pred = pd.Categorical(np.asarray(y_pred), categories=CLASS_ORDER).codes
+    out = np.zeros((week.max() + 1, 3, 3))
+    np.add.at(out, (week, true, pred), 1)
+    return out
+
+
+def macro_f1_from_confusion(cm):
+    """Macro F1 from confusion matrices of shape (..., 3, 3); empty classes score 0."""
+    hits = np.diagonal(cm, axis1=-2, axis2=-1)
+    total = cm.sum(axis=-1) + cm.sum(axis=-2)
+    return np.divide(2 * hits, total, out=np.zeros_like(hits, dtype=float), where=total > 0).mean(axis=-1)
+
+
+def bootstrap_macro_f1_difference(df, preds_a, preds_b, n_boot=2000, seed=0):
+    """95% interval for macro F1 of A minus B, resampling whole weeks.
+
+    Weeks are resampled because neighbouring days and stations are related.
+    `preds_a` and `preds_b` are lists of predictions (one per random seed);
+    scores are averaged over each list.
+    """
+    picks = np.random.default_rng(seed)
+    a, b = ([weekly_confusions(df, p) for p in preds] for preds in (preds_a, preds_b))
+    n_weeks = len(a[0])
+    counts = picks.multinomial(n_weeks, np.full(n_weeks, 1 / n_weeks), size=n_boot)
+
+    def mean_score(weekly, weights):
+        return np.mean([macro_f1_from_confusion(np.tensordot(weights, w, axes=1)) for w in weekly], axis=0)
+
+    once = np.ones((1, n_weeks))
+    diff = mean_score(a, counts) - mean_score(b, counts)
+    low, high = np.percentile(diff, [2.5, 97.5])
+    return {"difference": float((mean_score(a, once) - mean_score(b, once))[0]),
+            "low": float(low), "high": float(high)}

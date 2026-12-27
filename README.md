@@ -15,7 +15,8 @@ Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monit
 - [x] Features and next-day target created
 - [x] Baseline model (random forest) and persistence benchmark (`02_baseline_random_forest.ipynb`)
 - [x] Deep neural network (`03_deep_neural_network.ipynb`)
-- [ ] Model comparison and final report
+- [x] Final model comparison on 2024 (`04_final_comparison.ipynb`)
+- [ ] Final report
 
 ## Dataset
 - **Source:** NSW Government, [NSW Air Quality Data Services](https://www.airquality.nsw.gov.au/air-quality-data-services), retrieved through the NSW Air Quality API
@@ -24,6 +25,15 @@ Predict tomorrow's air quality category (Good, Fair, Poor or worse) at NSW monit
 - **Columns:** station, region, date, daily averages of PM2.5, PM10, NO2, ozone, CO and SO2, and the official daily site air quality category
 
 To download the data again, use the NSW Air Quality data download facility: choose *Site averages → Daily* for the six pollutants and *Site AQC → Daily* for the category, for the same 14 stations and 1 Jan 2018 to 31 Dec 2024.
+
+## Results (2024 test year, macro F1)
+| Model | All 12 stations | Without Albury |
+|---|---|---|
+| Persistence (tomorrow = today) | 0.684 | 0.401 |
+| Random forest | 0.684 | 0.401 |
+| Deep neural network (mean of 5 seeds) | 0.693 | 0.429 |
+
+Neither model clearly beats persistence. Only 4 of the 307 Poor days in 2024 are outside Albury, so the test year says little about Poor days elsewhere.
 
 ## Known data issues
 - Tamworth and Wagga Wagga North have no category labels, so the models cover 12 stations.
@@ -38,6 +48,7 @@ To download the data again, use the NSW Air Quality data download facility: choo
 ├── 01_data_preparation_and_eda.ipynb  cleaning, function tests, charts, features
 ├── 02_baseline_random_forest.ipynb    persistence benchmark, random forest, validation results
 ├── 03_deep_neural_network.ipynb       tuning, training and validation of the neural network
+├── 04_final_comparison.ipynb          2024 test results for all three forecasts
 ├── docs/                              project proposal
 ├── requirements.txt
 └── README.md
@@ -51,3 +62,4 @@ To download the data again, use the NSW Air Quality data download facility: choo
    It creates `data/processed/model_ready.csv`, the model-ready data.
 5. Open `02_baseline_random_forest.ipynb` and run all cells. It prepares the same data directly from the raw CSV.
 6. Open `03_deep_neural_network.ipynb` and run all cells (about 2 minutes on 4 CPU cores).
+7. Open `04_final_comparison.ipynb` and run all cells.
